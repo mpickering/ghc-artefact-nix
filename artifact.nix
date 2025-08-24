@@ -1,6 +1,6 @@
 { stdenv, lib, patchelf
 , perl, gcc, gcc-unwrapped, llvm
-, ncurses6, ncurses5, gmp, glibc, libiconv, numactl
+, ncurses6, ncurses5, gmp, glibc, libiconv, numactl, python3
 }: { bindistTarball, ncursesVersion }:
 
 # Prebuilt only does native
@@ -32,7 +32,7 @@ let
       helper = stdenv.mkDerivation {
         name = "bindist-version";
         src = bindistTarball;
-        nativeBuildInputs = [ gcc perl ];
+        nativeBuildInputs = [ gcc perl python3 ];
         buildPhase = ''
           # Run it twice since make might produce related output the first time.
           make show VALUE=ProjectVersion
@@ -53,7 +53,7 @@ stdenv.mkDerivation rec {
 
   src = bindistTarball;
 
-  nativeBuildInputs = [ perl ];
+  nativeBuildInputs = [ perl python3 ];
   buildInputs = lib.optionals (stdenv.targetPlatform.isAarch32 || stdenv.targetPlatform.isAarch64) [ llvm ];
 
   # Cannot patchelf beforehand due to relative RPATHs that anticipate
