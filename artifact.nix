@@ -161,14 +161,16 @@ stdenv.mkDerivation rec {
     # Fix dependencies on libtinfo in package registrations.
     for f in $(find "$out" -type f -iname '*.conf'); do
         echo "Fixing tinfo dependency in $f..."
-        #sed -i "s/extra-libraries: *tinfo/extra-libraries: ncurses\n/" $f
         echo "library-dirs: ${selectedNcurses}/lib" >> $f
+        echo "library-dirs-static: ${selectedNcurses}/lib" >> $f
         echo "dynamic-library-dirs: ${selectedNcurses}/lib" >> $f
         echo "Fixing gmp dependency in $f..."
         echo "library-dirs: ${gmp.out}/lib" >> $f
+        echo "library-dirs-static: ${gmp.out}/lib" >> $f
         echo "dynamic-library-dirs: ${gmp.out}/lib" >> $f
         echo "Fixing numa dependency in $f..."
         echo "library-dirs: ${numactl.out}/lib" >> $f
+        echo "library-dirs-static: ${numactl.out}/lib" >> $f
         echo "dynamic-library-dirs: ${numactl.out}/lib" >> $f
     done
     $out/bin/ghc-pkg recache
